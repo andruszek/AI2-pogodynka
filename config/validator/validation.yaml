@@ -1,0 +1,88 @@
+App\Entity\Location:
+    properties:
+        ID_location:
+            - NotBlank:
+                  message: 'Wybierz identyfikator lokalizacji.'
+                  groups: ['new', 'edit']
+
+        name:
+            - NotBlank:
+                  message: 'Nazwa lokalizacji jest wymagana.'
+                  groups: ['new', 'edit']
+            - Length:
+                  min: 3
+                  max: 100
+                  minMessage: 'Nazwa miasta musi mieć co najmniej {{ limit }} znaki.'
+                  maxMessage: 'Nazwa miasta nie może przekraczać {{ limit }} znaków.'
+                  groups: ['new', 'edit']
+
+
+App\Entity\Measurments:
+    properties:
+        idMeasurement:
+            - NotBlank:
+                  message: 'Identyfikator pomiaru jest wymagany.'
+                  groups: ['new', 'edit']
+
+        date:
+            - NotBlank:
+                  message: 'Data pomiaru jest wymagana.'
+                  groups: ['new', 'edit']
+            - Type:
+                  type: \DateTimeInterface
+                  message: 'Nieprawidłowy format daty.'
+                  groups: ['new', 'edit']
+
+        time:
+            - NotBlank:
+                  message: 'Godzina pomiaru jest wymagana.'
+                  groups: ['new', 'edit']
+            - Type:
+                  type: \DateTimeInterface
+                  message: 'Nieprawidłowy format godziny.'
+                  groups: ['new', 'edit']
+
+        temperature:
+            - NotBlank:
+                  message: 'Temperatura jest wymagana.'
+                  groups: ['new', 'edit']
+            - Range:
+                  min: -100
+                  max: 100
+                  notInRangeMessage: 'Temperatura musi być pomiędzy {{ min }}°C a {{ max }}°C.'
+                  groups: ['new', 'edit']
+
+        pressure:
+            - NotBlank:
+                  message: 'Ciśnienie jest wymagane.'
+                  groups: ['new', 'edit']
+            - Range:
+                  min: 500
+                  max: 1500
+                  notInRangeMessage: 'Ciśnienie musi być pomiędzy {{ min }} a {{ max }} hPa.'
+                  groups: ['new', 'edit']
+
+        humidity:
+            - NotBlank:
+                  message: 'Wilgotność jest wymagana.'
+                  groups: ['new', 'edit']
+            - Range:
+                  min: 0
+                  max: 100
+                  notInRangeMessage: 'Wilgotność musi być pomiędzy {{ min }}% a {{ max }}%.'
+                  groups: ['new', 'edit']
+
+        wind_speed:
+            - NotBlank:
+                  message: 'Prędkość wiatru jest wymagana.'
+                  groups: ['new', 'edit']
+            - Range:
+                  min: 0
+                  max: 400
+                  notInRangeMessage: 'Prędkość wiatru musi być pomiędzy {{ min }} a {{ max }} km/h.'
+                  groups: ['new', 'edit']
+
+        location:
+            - NotBlank:
+                  message: 'Wybierz lokalizację pomiaru.'
+                  groups: ['new', 'edit']

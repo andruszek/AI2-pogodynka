@@ -14,8 +14,8 @@ class Measurments
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?int $ID_measurment = null;
+    #[ORM\Column(name: "ID_measurment")]
+    private ?int $idMeasurement = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $date = null;
@@ -44,15 +44,14 @@ class Measurments
         return $this->id;
     }
 
-    public function getIDMeasurment(): ?int
+    public function getIdMeasurement(): ?int
     {
-        return $this->ID_measurment;
+        return $this->idMeasurement;
     }
 
-    public function setIDMeasurment(int $ID_measurment): static
+    public function setIdMeasurement(int $idMeasurement): static
     {
-        $this->ID_measurment = $ID_measurment;
-
+        $this->idMeasurement = $idMeasurement;
         return $this;
     }
 

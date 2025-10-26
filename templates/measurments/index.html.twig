@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Measurments index{% endblock %}
+
+{% block body %}
+    <h1>Measurments index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>idMeasurement</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Temperature</th>
+                <th>Pressure</th>
+                <th>Humidity</th>
+                <th>Wind_speed</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for measurment in measurments %}
+            <tr>
+                <td>{{ measurment.id }}</td>
+                <td>{{ measurment.idMeasurement }}</td>
+                <td>{{ measurment.date ? measurment.date|date('Y-m-d') : '' }}</td>
+                <td>{{ measurment.time ? measurment.time|date('H:i:s') : '' }}</td>
+                <td>{{ measurment.temperature }}</td>
+                <td>{{ measurment.pressure }}</td>
+                <td>{{ measurment.humidity }}</td>
+                <td>{{ measurment.windSpeed }}</td>
+                <td>
+                    <a href="{{ path('app_measurments_show', {'id': measurment.id}) }}">show</a>
+                    <a href="{{ path('app_measurments_edit', {'id': measurment.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_measurments_new') }}">Create new</a>
+{% endblock %}
