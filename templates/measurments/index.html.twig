@@ -31,8 +31,12 @@
                 <td>{{ measurment.humidity }}</td>
                 <td>{{ measurment.windSpeed }}</td>
                 <td>
+                    {% if is_granted('ROLE_MEASURMENTS_SHOW') %}
                     <a href="{{ path('app_measurments_show', {'id': measurment.id}) }}">show</a>
+                    {% endif %}
+                    {% if is_granted('ROLE_MEASURMENTS_EDIT') %}
                     <a href="{{ path('app_measurments_edit', {'id': measurment.id}) }}">edit</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
@@ -43,5 +47,7 @@
         </tbody>
     </table>
 
+    {% if is_granted('ROLE_MEASURMENTS_NEW') %}
     <a href="{{ path('app_measurments_new') }}">Create new</a>
+    {% endif %}
 {% endblock %}
